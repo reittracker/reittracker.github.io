@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · REIT Tracker</title>
+<meta name="description" content="How REIT Tracker works: where the 13F data comes from, which managers are tracked, how the numbers are calculated, and what the filings don&#x27;t show.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REIT Tracker">
+<meta property="og:title" content="About · REIT Tracker">
+<meta property="og:description" content="How REIT Tracker works: where the 13F data comes from, which managers are tracked, how the numbers are calculated, and what the filings don&#x27;t show.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://reittracker.github.io/about.html">
+<meta property="og:url" content="https://reittracker.github.io/about.html">
+<meta property="og:image" content="https://reittracker.github.io/assets/icon-512.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0f5f4a">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">REIT Tracker<span>What real-estate specialist investors own, buy and sell</span></a>
+  <div class="search"><input id="q" type="search" placeholder="Search stock or manager" autocomplete="off" aria-label="Search"><div id="qres"></div></div>
+</div>
+<nav class="wrap"><a href="index.html">Home</a><a href="managers.html">Managers</a><a href="stocks.html">Stocks</a><a href="activity.html">Activity</a><a href="sectors.html">Sectors</a><a href="about.html" class=on>About</a></nav></header>
+<main class="wrap">
+<div class="pagehead"><h1>About REIT Tracker</h1></div>
+<div class="prose">
+<p><b>What this is.</b> A free, plain-English view of what professional real-estate investors own and how their holdings change each quarter. It is for information only and is not investment advice.</p>
+<h2>Where the data comes from</h2>
+<p>Every money manager with over $100 million in US-listed stocks must file a Form 13F with the SEC within 45 days of each quarter's end, listing what it held on the last day of the quarter. This site reads those filings directly from SEC EDGAR. The latest data is Q3 2026 (holdings as of Sep 30, 2026).</p>
+<h2>Which managers are tracked</h2>
+<p>30 managers reported holdings for Q3 2026: 15 REIT fund managers, 8 hedge funds, 4 private real-estate firms, 2 generalist investors, 1 income manager. They were found by screening every 13F filer in the SEC's bulk data for portfolios with at least a quarter of their value (and at least $50 million) in real-estate stocks. Most are real-estate specialists; each <a href="managers.html">manager's page</a> says what kind of investor it is. A manager that stops filing or reports no holdings keeps its history but drops out of later quarters.</p>
+<h2>What counts as real estate</h2>
+<p>REITs plus companies whose business is property: homebuilders, hotel owners and brands, casino owners and operators, real-estate brokers and technology, and timber and farmland. Funds and ETFs, timeshare companies, building-product makers and gaming-equipment makers are not counted. Each stock was reviewed by hand. Sectors in Q3 2026, with the number of companies held: <a href="sector/office.html">Office</a> (14), <a href="sector/hotel.html">Hotel</a> (13), <a href="sector/net-lease.html">Net Lease</a> (13), <a href="sector/senior-housing-nursing.html">Senior Housing &amp; Nursing</a> (13), <a href="sector/strip-center.html">Strip Center</a> (12), <a href="sector/mortgage.html">Mortgage</a> (12), <a href="sector/multifamily.html">Multifamily</a> (9), <a href="sector/casino.html">Casino</a> (8), <a href="sector/industrial.html">Industrial</a> (8), <a href="sector/homebuilder-developer.html">Homebuilder / Developer</a> (8), <a href="sector/real-estate-services-tech.html">Real Estate Services &amp; Tech</a> (5), <a href="sector/data-center.html">Data Center</a> (4), <a href="sector/self-storage.html">Self-Storage</a> (4), <a href="sector/medical-office-hospitals.html">Medical Office &amp; Hospitals</a> (4), <a href="sector/manufactured-housing.html">Manufactured Housing</a> (3), <a href="sector/regional-mall.html">Regional Mall</a> (3), <a href="sector/timberland-farmland.html">Timberland &amp; Farmland</a> (3), <a href="sector/cell-towers.html">Cell Towers</a> (3), <a href="sector/diversified.html">Diversified</a> (2), <a href="sector/cold-storage.html">Cold Storage</a> (2), <a href="sector/billboard.html">Billboard</a> (2), <a href="sector/single-family-rental.html">Single Family Rental</a> (2).</p>
+<h2>How the numbers work</h2>
+<ul>
+<li><b>Owners</b> counts managers, each once, however big.</li>
+<li><b>% of portfolio</b> is measured against the manager's whole 13F portfolio. <b>Avg. weight</b> averages that across all tracked managers, counting non-owners as 0%, so big and small managers count equally.</li>
+<li><b>Buy / Add / Reduce / Sold out</b> compares share counts with the previous quarter.</li>
+<li>Cohen &amp; Steers manages about half of all tracked dollars. So that one giant doesn't drown out everyone else, the site measures buying and selling across managers by counts (how many bought or sold) and by <b>average weight change</b>, where every manager counts once. Dollar amounts appear only for individual managers and positions.</li>
+<li><b>Estimated $ bought or sold</b> (on manager pages) is the change in shares times the quarter-end price. It estimates trading; it is not the amount actually paid, and it misses trades made and reversed within a quarter.</li>
+<li>Rankings count companies: preferred shares are left out and share classes count once.</li>
+</ul>
+<h2>Corporate events</h2>
+<p>When one REIT buys another for stock (AvalonBay into Equity Residential/Vivmark in 2026), holders of the target are treated as having received the buyer's shares, not as selling one and buying the other. Reverse splits are merged into one continuous history. When a manager hands its clients to another firm (Presima to Hazelview in 2026), the two are combined for comparisons.</p>
+<h2>What 13F filings don't show</h2>
+<p>Short positions, bonds, private real estate, stocks listed outside the US, cash, and anything bought and sold between quarter-ends. Option positions are excluded here. Holdings can be four and a half months old by the time they are filed.</p>
+<h2>Update schedule</h2>
+<p>Each quarter's filings are due 45 days after it ends. The site is refreshed after each deadline, and again later for corrections and late filers. The Q3 2026 filings came in by Nov 17, 2026; the next update, with Q4 2026 holdings, is expected in mid-February 2027.</p>
+<h2>Disclaimer</h2>
+<p>REIT Tracker is for information and education only. Nothing on it is investment, tax or legal advice, or a recommendation to buy, sell or hold any security. What a manager owned at the end of a quarter may have changed by the time the filing is public, and a manager may own a stock for reasons that don't apply to you, such as hedging, a client mandate or an index it tracks.</p>
+<p>The data comes from public SEC filings and is processed automatically and by hand, so it can contain errors or omissions. Check the original filing on <a href="https://www.sec.gov/edgar/search/" rel="noopener">SEC EDGAR</a> before relying on any figure. This site is not affiliated with, or endorsed by, the SEC or any manager or company named on it.</p>
+</div>
+</main>
+<footer class="wrap">
+  <p>Data: SEC Form 13F filings. Holdings as of Sep 30, 2026, filed by Nov 17, 2026; holdings may have changed since. Next update: mid-February 2027. <a href="about.html">How this works</a>.</p>
+  <p>For information only, not investment advice. Not affiliated with any manager or company shown. Data may contain errors; check the original filings on SEC EDGAR.</p>
+  <p class="muted">Built Dec 06, 2026.</p>
+</footer>
+<script>window.RE13F_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body></html>
