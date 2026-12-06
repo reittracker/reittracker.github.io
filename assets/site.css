@@ -149,4 +149,11 @@ table.mini td.n { text-align: right; padding-left: 10px; max-width: none; width:
   ul.updates .meta { display: none; }
   .hs { display: none; }
   table.grid td, table.grid th { padding-left: 6px; padding-right: 6px; }
+  /* All six menu links fit without sideways scrolling. */
+  nav.wrap { gap: 0; justify-content: space-between; font-size: 13.5px; }
+  .tabs { gap: 16px; }
+  /* Tables still wider than the screen (quarter histories) keep their first column in view. */
+  .tw table.grid th:first-child, .tw table.grid td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; }
+  .tw table.grid tbody tr:hover td:first-child { background: #f7f9fb; }
+  .wrap { padding: 0 14px; }
 }
