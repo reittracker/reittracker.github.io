@@ -133,6 +133,8 @@ table.hist td:first-child { white-space: nowrap; }
 .chip i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #c2c2c2; flex: none; }
 .chip[aria-pressed="true"] { color: var(--ink); border-color: #b9bec5; background: var(--soft); }
 .chip[aria-pressed="true"] i { border-color: transparent; }
+.chipclear { font: inherit; font-size: 12.5px; padding: 4px 10px; border: 0; background: none; color: var(--link); cursor: pointer; }
+.chipclear:hover { text-decoration: underline; }
 .chipnote { margin: 4px 0 18px; }
 .chipnote.warn { color: var(--down); }
 

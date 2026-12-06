@@ -187,6 +187,12 @@
         syncChips(); draw();
       });
     });
+    var clear = box.parentNode.querySelector(".chipclear");
+    if (clear) clear.addEventListener("click", function () {
+      color = {};
+      if (note) note.classList.remove("warn");
+      syncChips(); draw();
+    });
     syncChips(); draw();
     var lastW = box.clientWidth;
     window.addEventListener("resize", function () { if (box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } });
