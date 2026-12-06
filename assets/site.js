@@ -70,6 +70,132 @@
   document.addEventListener("click", showTip);
   window.addEventListener("scroll", function () { if (tip) tip.style.display = "none"; }, { passive: true });
 
+  // ---- Line chart with series picker (Sectors > History) ------------------
+  // Colors come from a colorblind-checked categorical palette and stick to a series while it is
+  // shown, so turning one line off never repaints the others.
+  // Every pair of these five passes the colorblind check (any five can be on screen together).
+  var SLOTS = ["#257de0", "#00b894", "#f2a600", "#008a17", "#ec4647"];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(SVGNS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function niceMax(v) {
+    if (v <= 0) return 0.01;
+    var p = Math.pow(10, Math.floor(Math.log10(v))), steps = [1, 2, 2.5, 5, 10];
+    for (var i = 0; i < steps.length; i++) if (steps[i] * p >= v) return steps[i] * p;
+    return 10 * p;
+  }
+  function pctTxt(v, d) { return (v * 100).toFixed(d) + "%"; }
+  document.querySelectorAll(".lc").forEach(function (box) {
+    var qs = JSON.parse(box.getAttribute("data-q"));
+    var series = JSON.parse(box.getAttribute("data-s"));
+    var byName = {}; series.forEach(function (s) { byName[s.n] = s; });
+    var color = {};   // name -> slot color, for shown series only
+    var chips = box.parentNode.querySelectorAll(".chip");
+    var note = box.parentNode.querySelector(".chipnote");
+    function freeSlot() {
+      var used = Object.keys(color).map(function (n) { return color[n]; });
+      for (var i = 0; i < SLOTS.length; i++) if (used.indexOf(SLOTS[i]) < 0) return SLOTS[i];
+      return null;
+    }
+    JSON.parse(box.getAttribute("data-on")).forEach(function (n) { if (byName[n]) color[n] = freeSlot(); });
+    var tipBox = document.createElement("div"); tipBox.className = "lctip"; box.appendChild(tipBox);
+    var hoverI = -1;
+
+    function shown() { return series.filter(function (s) { return color[s.n]; }); }
+    function syncChips() {
+      chips.forEach(function (c) {
+        var n = c.getAttribute("data-n"), on = !!color[n];
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.querySelector("i").style.background = on ? color[n] : "";
+      });
+    }
+    function draw() {
+      var old = box.querySelector("svg"); if (old) box.removeChild(old);
+      var W = box.clientWidth, narrow = W < 520, H = narrow ? 230 : 300;
+      var m = { l: 44, r: 14, t: 12, b: 28 };
+      var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H });
+      box.insertBefore(svg, tipBox);
+      var S = shown(), max = 0;
+      S.forEach(function (s) { s.v.forEach(function (v) { if (v > max) max = v; }); });
+      var top = niceMax(max || 0.01), pw = W - m.l - m.r, ph = H - m.t - m.b;
+      function x(i) { return m.l + (qs.length === 1 ? pw / 2 : i * pw / (qs.length - 1)); }
+      function y(v) { return m.t + ph - (v / top) * ph; }
+      var ticks = 4, dec = top / ticks * 100 < 1 ? 1 : 0;
+      for (var t = 0; t <= ticks; t++) {
+        var v = top * t / ticks, yy = y(v);
+        el("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: t === 0 ? "lcbase" : "lcgrid" }, svg);
+        el("text", { x: m.l - 6, y: yy + 4, class: "lcax", "text-anchor": "end" }, svg).textContent = pctTxt(v, dec);
+      }
+      qs.forEach(function (q, i) {
+        if (narrow && i % 2 && i !== qs.length - 1) return;
+        var a = i === 0 ? "start" : i === qs.length - 1 ? "end" : "middle";
+        el("text", { x: x(i), y: H - 8, class: "lcax", "text-anchor": a }, svg).textContent = q;
+      });
+      if (hoverI >= 0) el("line", { x1: x(hoverI), x2: x(hoverI), y1: m.t, y2: m.t + ph, class: "lccross" }, svg);
+      S.forEach(function (s) {
+        el("polyline", { points: s.v.map(function (v, i) { return x(i) + "," + y(v); }).join(" "),
+                         stroke: color[s.n], class: "lcline" }, svg);
+        s.v.forEach(function (v, i) {
+          if (hoverI === i || qs.length <= 8)
+            el("circle", { cx: x(i), cy: y(v), r: hoverI === i ? 5 : 3.5, fill: color[s.n], class: "lcdot" }, svg);
+        });
+      });
+      if (!S.length) {
+        el("text", { x: m.l + pw / 2, y: m.t + ph / 2, class: "lcax", "text-anchor": "middle" }, svg).textContent =
+          "Pick a sector below to draw its line";
+      }
+      // Hover / touch: snap to the nearest quarter.
+      var hit = el("rect", { x: m.l - 10, y: 0, width: pw + 20, height: H, fill: "transparent" }, svg);
+      function move(e) {
+        var r = svg.getBoundingClientRect(), px = e.clientX - r.left;
+        var i = Math.round((px - m.l) / (pw / Math.max(qs.length - 1, 1)));
+        i = Math.max(0, Math.min(qs.length - 1, i));
+        if (i !== hoverI) { hoverI = i; draw(); }
+        showTip(r, x(i));
+      }
+      hit.addEventListener("pointermove", move);
+      hit.addEventListener("pointerdown", move);
+      hit.addEventListener("pointerleave", function () { hoverI = -1; tipBox.style.display = "none"; draw(); });
+      function showTip(r, px) {
+        if (!S.length || hoverI < 0) { tipBox.style.display = "none"; return; }
+        var rows = S.slice().sort(function (a, b) { return b.v[hoverI] - a.v[hoverI]; });
+        tipBox.innerHTML = "<b>" + qs[hoverI] + "</b>" + rows.map(function (s) {
+          return '<div><i style="background:' + color[s.n] + '"></i><span>' +
+            s.n.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span><em>" + pctTxt(s.v[hoverI], 2) + "</em></div>";
+        }).join("");
+        tipBox.style.display = "block";
+        var tw = tipBox.offsetWidth, left = px + 14;
+        if (left + tw > W) left = px - tw - 14;
+        tipBox.style.left = Math.max(0, left) + "px";
+        tipBox.style.top = m.t + "px";
+      }
+    }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var n = c.getAttribute("data-n");
+        if (color[n]) { delete color[n]; }
+        else {
+          var slot = freeSlot();
+          if (!slot) { if (note) note.classList.add("warn"); return; }
+          color[n] = slot;
+        }
+        if (note) note.classList.remove("warn");
+        syncChips(); draw();
+      });
+    });
+    syncChips(); draw();
+    var lastW = box.clientWidth;
+    window.addEventListener("resize", function () { if (box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } });
+    // The chart may start inside a hidden tab: draw again once it becomes visible.
+    document.querySelectorAll(".tabs a[data-tab]").forEach(function (a) {
+      a.addEventListener("click", function () { setTimeout(function () { lastW = box.clientWidth; draw(); }, 0); });
+    });
+  });
+
   // ---- Sector filter (Stocks page) -----------------------------------------
   var sel = document.getElementById("catfilter");
   function applyFilter() {
