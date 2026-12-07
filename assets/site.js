@@ -27,6 +27,52 @@
     });
   });
 
+  // ---- Download CSV under each main table --------------------------------
+  // Built from the table on the page, in its current sort order. Numbers are written so Excel reads
+  // them as numbers: "5.00%" stays a percentage, "$9.03B" becomes the full dollar figure.
+  function csvCell(td, unit) {
+    var t = td.textContent.replace(/\s+/g, " ").trim(), v = td.getAttribute("data-v"), m;
+    if (/^[+-]?[\d,.]+%$/.test(t)) return t.replace(/,/g, "");
+    if ((m = t.match(/^([+-]?[\d,.]+) pts$/))) { unit.pts = 1; return m[1].replace(/,/g, ""); }
+    if (/^\$[\d,.]+[KMB]?$/.test(t) && v !== null && !isNaN(parseFloat(v))) { unit.usd = 1; return String(Math.round(parseFloat(v))); }
+    if (/^[+-]?[\d,]+(\.\d+)?$/.test(t)) return t.replace(/,/g, "");
+    return t;
+  }
+  function csvQuote(s) { return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  document.querySelectorAll("table.grid.sortable").forEach(function (table) {
+    if (table.tBodies[0].rows.length < 5) return;
+    var wrap = table.closest(".tw") || table, link = document.createElement("p");
+    link.className = "csvdl";
+    link.innerHTML = '<a href="#">Download CSV</a>';
+    wrap.parentNode.insertBefore(link, wrap.nextSibling);
+    link.querySelector("a").addEventListener("click", function (e) {
+      e.preventDefault();
+      var heads = Array.prototype.map.call(table.tHead.rows[0].cells, function (th) { return th.textContent.trim(); });
+      // Leave out columns that are only a small chart (nothing to put in a spreadsheet).
+      var keep = heads.map(function (h, i) {
+        return Array.prototype.some.call(table.tBodies[0].rows, function (tr) { return tr.cells[i] && tr.cells[i].textContent.trim(); });
+      });
+      var units = heads.map(function () { return {}; }), body = [];
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (tr) {
+        if (tr.style.display === "none") return;   // respects the sector filter
+        var cells = [];
+        Array.prototype.forEach.call(tr.cells, function (td, i) { if (keep[i]) cells.push(csvQuote(csvCell(td, units[i]))); });
+        body.push(cells.join(","));
+      });
+      var head = heads.map(function (h, i) { return h + (units[i].pts ? " (pts)" : units[i].usd ? " ($)" : ""); })
+        .filter(function (h, i) { return keep[i]; }).map(csvQuote).join(",");
+      var lines = [head].concat(body);
+      var page = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+      var pane = table.closest(".pane");
+      var name = page + (pane ? "-" + pane.id : "") + ".csv";
+      var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  });
+
   // ---- Tabs ---------------------------------------------------------------
   var tabBars = document.querySelectorAll(".tabs");
   tabBars.forEach(function (bar) {
