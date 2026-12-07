@@ -44,6 +44,8 @@ nav a.on { border-bottom-color: var(--accent); font-weight: 600; color: var(--ac
 #qres a { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; color: var(--ink); border-bottom: 1px solid var(--soft); }
 #qres a span { color: var(--muted); font-size: 12px; white-space: nowrap; }
 #qres a.sel, #qres a:hover { background: var(--soft); text-decoration: none; }
+#qres .nh { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; color: var(--muted); border-bottom: 1px solid var(--soft); }
+#qres .nh span { font-size: 12px; white-space: nowrap; font-style: italic; }
 
 main { padding-top: 28px; padding-bottom: 30px; min-height: 60vh; }
 footer { border-top: 1px solid var(--line); padding-top: 14px; padding-bottom: 30px; color: var(--muted); font-size: 12.5px; }

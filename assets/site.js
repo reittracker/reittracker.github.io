@@ -219,24 +219,57 @@
   var q = document.getElementById("q"), res = document.getElementById("qres");
   var idx = window.RE13F_INDEX || [], root = window.RE13F_ROOT || "";
   var pick = -1;
+  function escTxt(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var extra = [];   // listed companies that no tracked manager holds (plain text, not links)
+  var extraFirst = false;   // an exact ticker typed: its answer goes above looser name matches
   function render(list) {
-    res.innerHTML = list.map(function (it, i) {
+    var links = list.map(function (it, i) {
       return '<a href="' + root + it.u + '"' + (i === pick ? ' class="sel"' : "") + ">" +
-        it.l.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "<span>" + (it.s || "") + "</span></a>";
+        escTxt(it.l) + "<span>" + (it.s || "") + "</span></a>";
+    }).join(""), nh = extra.map(function (t) {
+      return '<div class="nh">' + escTxt(t) + "<span>" + (t.indexOf("No match") === 0 ? "" : "Not held by any tracked manager") + "</span></div>";
     }).join("");
-    res.style.display = list.length ? "block" : "none";
+    res.innerHTML = extraFirst ? nh + links : links + nh;
+    res.style.display = list.length || extra.length ? "block" : "none";
+  }
+  // SEC list of every listed ticker, fetched the first time someone uses the search box.
+  var tickers = null, loading = false;
+  function loadTickers() {
+    if (tickers || loading) return;
+    loading = true;
+    fetch(root + "assets/tickers.json").then(function (r) { return r.json(); })
+      .then(function (d) { tickers = d; if (q.value.trim()) q.dispatchEvent(new Event("input")); })
+      .catch(function () { loading = false; });
+  }
+  function notHeld(s, list) {
+    var out = [], up = s.toUpperCase();
+    if (!tickers) return out;
+    var heldT = {};
+    idx.forEach(function (it) { if (it.t) heldT[it.t.toUpperCase()] = 1; });
+    if (tickers[up] && !heldT[up]) out.push(up + " · " + tickers[up]);
+    if (!list.length && !out.length && s.length >= 3) {
+      for (var t in tickers) {
+        if (tickers[t].toLowerCase().indexOf(s) >= 0 && !heldT[t]) { out.push(t + " · " + tickers[t]); if (out.length >= 3) break; }
+      }
+    }
+    return out;
   }
   var current = [];
   if (q) {
+    q.addEventListener("focus", loadTickers);
     q.addEventListener("input", function () {
       var s = q.value.trim().toLowerCase();
       pick = -1;
-      if (!s) { current = []; render(current); return; }
+      loadTickers();
+      if (!s) { current = []; extra = []; render(current); return; }
       current = idx.filter(function (it) { return (it.l + " " + (it.k || "")).toLowerCase().indexOf(s) >= 0; })
         .sort(function (a, b) {
           var as = a.l.toLowerCase().indexOf(s) === 0 ? 0 : 1, bs = b.l.toLowerCase().indexOf(s) === 0 ? 0 : 1;
           return as - bs || (b.o || 0) - (a.o || 0);
         }).slice(0, 12);
+      extra = notHeld(s, current);
+      extraFirst = !!(tickers && tickers[s.toUpperCase()] && extra.length);
+      if (!current.length && !extra.length && tickers) extra = ['No match for "' + q.value.trim() + '"'];
       render(current);
     });
     q.addEventListener("keydown", function (e) {
