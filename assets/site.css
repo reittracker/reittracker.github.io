@@ -162,7 +162,6 @@ table.mini td:first-child { width: 100%; }
 table.mini td.n { text-align: right; padding-left: 10px; max-width: none; width: 1%; }
 .box .more { display: inline-block; margin-top: 4px; font-size: 12.5px; }
 
-.streak { color: var(--up); white-space: nowrap; font-size: 12.5px; }
 .csvdl { margin: 6px 0 10px; font-size: 12.5px; text-align: right; }
 .stylelink { color: inherit; border-bottom: 1px dotted var(--muted); }
 .stylelink:hover { color: var(--link); text-decoration: none; border-bottom-color: var(--link); }
