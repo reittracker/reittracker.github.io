@@ -75,6 +75,12 @@ h3.sec { font-size: 14px; margin: 22px 0 8px; }
 .tabs a { padding: 8px 0 7px; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
 .tabs a:hover { text-decoration: none; color: var(--ink); }
 .tabs a.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+/* Insights: many sub-tabs, so they wrap as buttons instead of scrolling sideways. */
+.tabs.subtabs { flex-wrap: wrap; gap: 6px; border-bottom: 0; overflow: visible; margin: 14px 0 18px; }
+.tabs.subtabs a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: #fff; font-size: 13.5px; }
+.tabs.subtabs a:hover { background: var(--soft); }
+.tabs.subtabs a.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.intro { max-width: 900px; margin: 0 0 12px; }
 .pane { display: none; }
 .pane.on { display: block; }
 .no-js .pane { display: block; }
@@ -155,7 +161,8 @@ ul.updates { list-style: none; margin: 0; padding: 0; }
 ul.updates li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 ul.updates .meta { color: var(--muted); font-size: 12px; }
 ul.updates .date { color: var(--muted); font-size: 12px; white-space: nowrap; min-width: 82px; text-align: right; }
-.right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+.right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; align-content: start; }
+.allins { grid-column: 1 / -1; margin: 0; font-weight: 600; }
 .box h3 { font-size: 13.5px; margin: 0 0 4px; padding-bottom: 5px; border-bottom: 2px solid var(--accent); }
 .box .boxnote { margin: 0 0 4px; color: var(--muted); font-size: 11.5px; }
 table.mini { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
@@ -187,8 +194,8 @@ dl.types dd { margin: 2px 0 0; }
   ul.updates .meta { display: none; }
   .hs { display: none; }
   table.grid td, table.grid th { padding-left: 6px; padding-right: 6px; }
-  /* All six menu links fit without sideways scrolling. */
-  nav.wrap { gap: 0; justify-content: space-between; font-size: 13.5px; }
+  /* All seven menu links fit without sideways scrolling. */
+  nav.wrap { gap: 0; justify-content: space-between; font-size: 13px; }
   .tabs { gap: 16px; }
   /* Tables still wider than the screen (quarter histories) keep their first column in view. */
   .tw table.grid th:first-child, .tw table.grid td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; }
