@@ -249,15 +249,17 @@
   });
 
   // ---- Sector filter (Stocks page) -----------------------------------------
-  var sel = document.getElementById("catfilter");
+  var sel = document.getElementById("catfilter"), hidePlan = document.getElementById("hideplanned");
   function applyFilter() {
-    var cat = sel ? sel.value : "";
+    var cat = sel ? sel.value : "", noPlan = hidePlan && hidePlan.checked;
     document.querySelectorAll("table.filterable tbody tr").forEach(function (tr) {
       var c = tr.cells[2] ? tr.cells[2].getAttribute("data-v") : "";
-      tr.style.display = (!cat || c === cat) ? "" : "none";
+      var hide = (cat && c !== cat) || (noPlan && tr.querySelector(".plan"));
+      tr.style.display = hide ? "none" : "";
     });
   }
   if (sel) sel.addEventListener("change", applyFilter);
+  if (hidePlan) hidePlan.addEventListener("change", applyFilter);
   var params = new URLSearchParams(location.search);
   if (sel && params.get("sector")) { sel.value = params.get("sector"); applyFilter(); }
 

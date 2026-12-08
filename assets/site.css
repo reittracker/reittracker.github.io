@@ -215,3 +215,6 @@ dl.types dd { margin: 2px 0 0; }
   .tw table.grid tbody tr:hover td:first-child { background: #f7f9fb; }
   .wrap { padding: 0 14px; }
 }
+.filters label.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.late { display: inline-block; font-size: 11px; line-height: 1; padding: 2px 5px; border-radius: 4px; background: #fdecea; color: #a5281b; margin-left: 4px; vertical-align: 1px; }
+.plan { color: var(--muted); }
