@@ -98,7 +98,17 @@
     });
     var hash = location.hash.replace("#", "");
     if (!hash || !show(hash)) show(links[0].getAttribute("data-tab"));
+    // Links elsewhere on the page to one of these tabs (e.g. the summary cards on a REITs page).
+    window.addEventListener("hashchange", function () {
+      var h = location.hash.replace("#", "");
+      if (h && show(h)) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
+
+  // A REITs stock page opened on a tracker's tab (#buybacks): stay at the top, where the summary is.
+  if (document.querySelector(".cards") && location.hash) {
+    window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 30); });
+  }
 
   // ---- Hover tooltips for chart points (data-tip) --------------------------
   var tip = null;
@@ -267,7 +277,7 @@
   var q = document.getElementById("q"), res = document.getElementById("qres");
   // Each tracker searches only its own pages.
   var section = window.RE13F_SECTION || "13f", root = window.RE13F_ROOT || "";
-  var idx = (window.RE13F_INDEX || []).filter(function (it) { return (it.x || "13f") === section; });
+  var idx = (window.RE13F_INDEX || []).filter(function (it) { return it.x === "all" || (it.x || "13f") === section; });
   var notHeldText = { "13f": "Not held by any tracked manager", "funds": "Not held by any tracked fund",
                       "insiders": "No insider trades tracked" }[section];
   var pick = -1;
