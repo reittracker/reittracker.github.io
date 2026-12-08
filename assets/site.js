@@ -263,7 +263,7 @@
   function applyFilter() {
     var cat = sel ? sel.value : "", noPlan = hidePlan && hidePlan.checked;
     document.querySelectorAll("table.filterable tbody tr").forEach(function (tr) {
-      var c = tr.cells[2] ? tr.cells[2].getAttribute("data-v") : "";
+      var c = tr.cells[2] ? (tr.cells[2].getAttribute("data-v") || tr.cells[2].textContent.trim()) : "";
       var hide = (cat && c !== cat) || (noPlan && tr.querySelector(".plan"));
       tr.style.display = hide ? "none" : "";
     });
@@ -277,9 +277,23 @@
   var q = document.getElementById("q"), res = document.getElementById("qres");
   // Each tracker searches only its own pages.
   var section = window.RE13F_SECTION || "13f", root = window.RE13F_ROOT || "";
-  var idx = (window.RE13F_INDEX || []).filter(function (it) { return it.x === "all" || (it.x || "13f") === section; });
+  // The search list is fetched the first time someone uses the search box, not with every page.
+  var idx = [], idxState = 0;
+  function loadIdx() {
+    if (idxState || !window.RE13F_IDX_URL) return;
+    idxState = 1;
+    var s = document.createElement("script");
+    s.src = window.RE13F_IDX_URL;
+    s.onload = function () {
+      idx = (window.RE13F_INDEX || []).filter(function (it) { return it.x === "all" || (it.x || "13f") === section; });
+      idxState = 2;
+      if (q.value.trim()) q.dispatchEvent(new Event("input"));
+    };
+    s.onerror = function () { idxState = 0; };
+    document.head.appendChild(s);
+  }
   var notHeldText = { "13f": "Not held by any tracked manager", "funds": "Not held by any tracked fund",
-                      "insiders": "No insider trades tracked" }[section];
+                      "insiders": "No insider trades tracked" }[section] || "Not tracked";
   var pick = -1;
   function escTxt(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   var extra = [];   // listed companies that no tracked manager holds (plain text, not links)
@@ -318,10 +332,11 @@
   }
   var current = [];
   if (q) {
-    q.addEventListener("focus", loadTickers);
+    q.addEventListener("focus", function () { loadIdx(); loadTickers(); });
     q.addEventListener("input", function () {
       var s = q.value.trim().toLowerCase();
       pick = -1;
+      loadIdx();
       loadTickers();
       if (!s) { current = []; extra = []; render(current); return; }
       current = idx.filter(function (it) { return (it.l + " " + (it.k || "")).toLowerCase().indexOf(s) >= 0; })
