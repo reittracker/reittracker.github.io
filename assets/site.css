@@ -218,3 +218,8 @@ dl.types dd { margin: 2px 0 0; }
 .filters label.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .late { display: inline-block; font-size: 11px; line-height: 1; padding: 2px 5px; border-radius: 4px; background: #fdecea; color: #a5281b; margin-left: 4px; vertical-align: 1px; }
 .plan { color: var(--muted); }
+
+/* Manager page: style on the same line as the name, after a divider. */
+.pagehead h1 .hstyle { font-size: 17px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.pagehead h1 .hstyle .sep { margin: 0 10px 0 12px; color: var(--muted); font-weight: 300; }
+.pagehead h1 .hstyle a { color: var(--muted); }
