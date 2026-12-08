@@ -173,7 +173,8 @@ ul.updates .date { color: var(--muted); font-size: 12px; white-space: nowrap; mi
 .right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; align-content: start; }
 .allins { grid-column: 1 / -1; margin: 0; font-weight: 600; }
 .box h3 { font-size: 13.5px; margin: 0 0 4px; padding-bottom: 5px; border-bottom: 2px solid var(--accent); }
-.box .boxnote { margin: 0 0 4px; color: var(--muted); font-size: 11.5px; }
+.box h3.tip { cursor: help; }
+.box h3.tip:hover { text-decoration: underline dotted var(--muted); text-underline-offset: 4px; }
 table.mini { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
 table.mini th { font-size: 11px; color: var(--muted); font-weight: 500; text-align: right; padding: 3px 0 3px 10px; white-space: nowrap; }
 table.mini td { padding: 3px 0; border-bottom: 1px solid var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
