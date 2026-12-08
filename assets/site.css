@@ -223,3 +223,7 @@ dl.types dd { margin: 2px 0 0; }
 .pagehead h1 .hstyle { font-size: 17px; font-weight: 400; color: var(--muted); white-space: nowrap; }
 .pagehead h1 .hstyle .sep { margin: 0 10px 0 12px; color: var(--muted); font-weight: 300; }
 .pagehead h1 .hstyle a { color: var(--muted); }
+
+ul.updates.daily { max-width: 640px; margin-bottom: 18px; }
+details.hold { margin: 10px 0; }
+details.hold summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
