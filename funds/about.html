@@ -22,7 +22,7 @@
   <div class="search"><input id="q" type="search" placeholder="Search stock or fund" autocomplete="off" aria-label="Search"><div id="qres"></div></div>
 </div>
 <div class="wrap secbar" aria-label="Trackers"><a href="../index.html"><span class="long">13F Tracker</span><span class="short">13F</span></a><a href="../funds/index.html" class=on><span class="long">ETF &amp; Mutual Fund Tracker</span><span class="short">Funds</span></a><a href="../insiders/index.html"><span class="long">Insider Buys &amp; Sells</span><span class="short">Insiders</span></a><a href="../buybacks/index.html"><span class="long">Company Buybacks</span><span class="short">Buybacks</span></a></div>
-<nav class="wrap"><a href="../funds/index.html">Home</a><a href="../funds/funds.html">Funds</a><a href="../funds/stocks.html">Stocks</a><a href="../funds/activity.html">Activity</a><a href="../funds/daily.html">Daily</a><a href="../funds/about.html" class=on>About</a></nav></header>
+<nav class="wrap"><a href="../funds/index.html">Home</a><a href="../funds/funds.html">Funds</a><a href="../funds/stocks.html">Stocks</a><a href="../funds/activity.html">Activity</a><a href="../funds/sectors.html">Sectors</a><a href="../funds/daily.html">Daily</a><a href="../funds/about.html" class=on>About</a></nav></header>
 <main class="wrap">
 <div class="pagehead"><h1>About the ETF &amp; Mutual Fund Tracker</h1></div>
 <div class="prose">
@@ -47,6 +47,11 @@ worked out from Yahoo Finance daily prices adjusted for distributions, not from 
 fund's own figures. Where a fund converted from a mutual fund to an ETF, they cover the ETF only. <b>Distribution yield</b> is
 everything the fund paid out over the last 12 months ÷ its price; for some mutual funds that includes year-end capital-gain
 payouts. <b>Active funds vs index funds</b> compares the simple average return of each group over the same period.</p>
+<h2 id="sectors">Sectors</h2>
+<p>Each stock gets the same property sector as in the 13F Tracker. A sector's <b>average weight</b> is its share of each fund's
+net assets, averaged across the active funds (or the index funds), every fund counting equally. <b>Active vs index</b> is the
+difference: how much more, or less, of their money the managers put in the sector than the index funds hold. For the history,
+each fund's report goes in the calendar quarter its date falls in.</p>
 <h2 id="daily">Daily holdings of the active ETFs</h2>
 <p>ETFs post their full holdings every trading day on their own websites. The <a href="../funds/daily.html">Daily</a> page
 saves those lists for the actively managed ETFs and shows what changed since the previous trading day and since the fund's
