@@ -227,3 +227,8 @@ dl.types dd { margin: 2px 0 0; }
 ul.updates.daily { max-width: 640px; margin-bottom: 18px; }
 details.hold { margin: 10px 0; }
 details.hold summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+
+a.defn { display: inline-block; margin-left: 4px; width: 15px; height: 15px; line-height: 15px; border-radius: 50%;
+  border: 1px solid var(--muted); color: var(--muted); font-size: 10px; font-weight: 600; text-align: center;
+  vertical-align: super; text-decoration: none; }
+a.defn:hover { color: var(--accent, #1a5c4a); border-color: currentColor; }
