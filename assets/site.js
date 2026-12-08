@@ -263,7 +263,11 @@
 
   // ---- Search -------------------------------------------------------------
   var q = document.getElementById("q"), res = document.getElementById("qres");
-  var idx = window.RE13F_INDEX || [], root = window.RE13F_ROOT || "";
+  // Each tracker searches only its own pages.
+  var section = window.RE13F_SECTION || "13f", root = window.RE13F_ROOT || "";
+  var idx = (window.RE13F_INDEX || []).filter(function (it) { return (it.x || "13f") === section; });
+  var notHeldText = { "13f": "Not held by any tracked manager", "funds": "Not held by any tracked fund",
+                      "insiders": "No insider trades tracked" }[section];
   var pick = -1;
   function escTxt(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   var extra = [];   // listed companies that no tracked manager holds (plain text, not links)
@@ -273,7 +277,7 @@
       return '<a href="' + root + it.u + '"' + (i === pick ? ' class="sel"' : "") + ">" +
         escTxt(it.l) + "<span>" + (it.s || "") + "</span></a>";
     }).join(""), nh = extra.map(function (t) {
-      return '<div class="nh">' + escTxt(t) + "<span>" + (t.indexOf("No match") === 0 ? "" : "Not held by any tracked manager") + "</span></div>";
+      return '<div class="nh">' + escTxt(t) + "<span>" + (t.indexOf("No match") === 0 ? "" : notHeldText) + "</span></div>";
     }).join("");
     res.innerHTML = extraFirst ? nh + links : links + nh;
     res.style.display = list.length || extra.length ? "block" : "none";
